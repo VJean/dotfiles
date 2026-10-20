@@ -16,6 +16,7 @@
     - name: Install packages (macOS via Homebrew)
       community.general.homebrew:
         name:
+          - git
           - stow
           - bat
           - ripgrep
@@ -31,6 +32,7 @@
     - name: Install packages (Ubuntu/Debian via apt)
       ansible.builtin.apt:
         name:
+          - git
           - stow
           - bat
           - ripgrep
