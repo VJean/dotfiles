@@ -42,6 +42,12 @@ end
 sync_catppuccin_flavour()
 vim.api.nvim_create_autocmd("FocusGained", { callback = sync_catppuccin_flavour })
 
+-- OSC 52 clipboard when remote: over ssh there is no clipboard tool, and
+-- nvim's built-in OSC 52 provider (0.11+) relays yanks through the terminal
+-- (wrapped for tmux) to the local machine's clipboard. On the Mac, pbcopy is
+-- the provider, so unnamedplus works either way.
+vim.o.clipboard = "unnamedplus"
+
 -- LSP
 vim.lsp.enable({
     "lua_ls",
