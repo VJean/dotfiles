@@ -121,7 +121,11 @@ require("lazy").setup({
             -- C-k: Toggle signature help (if signature.enabled = true)
             --
             -- See :h blink-cmp-config-keymap for defining your own keymap
-            keymap = { preset = 'enter' },
+            keymap = {
+                preset = 'default',
+                ['<C-space>'] = {},
+                ['<C-b>'] = { 'show', 'show_documentation', 'hide_documentation' },
+            },
 
             appearance = {
                 -- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
@@ -129,8 +133,19 @@ require("lazy").setup({
                 nerd_font_variant = 'mono'
             },
 
-            -- (Default) Only show the documentation popup when manually triggered
-            completion = { documentation = { auto_show = false } },
+            -- Only show the documentation popup when manually triggered
+            completion = {
+                documentation = { auto_show = false },
+                menu = {
+                    -- don't auto-open the completion menu in prose filetypes
+                    auto_show = function(ctx, items)
+                        return not vim.tbl_contains(
+                            { 'markdown', 'mdx', 'text', 'gitcommit' },
+                            vim.bo[ctx.bufnr].filetype
+                        )
+                    end,
+                },
+            },
 
             -- Default list of enabled providers defined so that you can extend it
             -- elsewhere in your config, without redefining it, due to `opts_extend`
