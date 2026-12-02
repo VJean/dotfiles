@@ -1,0 +1,7 @@
+# Machine-local tmux overrides (sourced early by ~/.tmux.conf).
+# macOS: pick the catppuccin flavor matching the OS appearance at server
+# start; live appearance changes are repainted by ~/.local/bin/theme-sync.sh
+# (com.jean.theme-sync LaunchAgent).
+if-shell '[ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" = "Dark" ]' \
+    "set -g @catppuccin_flavor 'mocha'" \
+    "set -g @catppuccin_flavor 'latte'"

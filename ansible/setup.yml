@@ -106,6 +106,13 @@
       changed_when: false
       when: ansible_facts["os_family"] == "Darwin"
 
+    - name: Deploy macOS tmux local config (catppuccin flavor follows OS appearance)
+      ansible.builtin.template:
+        src: templates/tmux.conf.local.j2
+        dest: "{{ ansible_facts['env'].HOME }}/.tmux.conf.local"
+        force: false
+      when: ansible_facts["os_family"] == "Darwin"
+
     - name: Render theme-sync LaunchAgent for this machine's home directory
       ansible.builtin.template:
         src: templates/com.jean.theme-sync.plist.j2
